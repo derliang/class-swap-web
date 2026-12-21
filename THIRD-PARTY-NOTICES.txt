@@ -1,0 +1,271 @@
+# 第三方元件與授權（THIRD-PARTY-NOTICES）
+
+「調課小幫手」本身的著作權與使用授權見 COPYRIGHT.md；下列是隨網頁版、更新包與單機版一起散布的第三方元件，各自依其授權條款使用。
+
+> 這份檔案由 `npx tsx scripts/third-party.ts gen` 依 `third-party/components.json` 產生，請改清單檔再重新產生，不要手改。
+
+## 元件總表
+
+| 元件 | 版本 | 授權 | 散布在 | 位置 |
+|---|---|---|---|---|
+| React | 19.2.9 | MIT | 網頁版／更新包、單機版 | 編進畫面程式 app.js |
+| React DOM | 19.2.9 | MIT | 網頁版／更新包、單機版 | 編進畫面程式 app.js |
+| Scheduler（React 相依） | 0.27.0 | MIT | 網頁版／更新包、單機版 | 編進畫面程式 app.js |
+| @xmldom/xmldom | 0.9.12 | MIT | 網頁版／更新包、單機版 | 編進單機版主程式與網頁版程式（讀 Word／Excel 的 XML） |
+| fflate | 0.8.3 | MIT | 網頁版／更新包、單機版 | 編進程式（壓縮與解壓縮） |
+| highs（highs-js，HiGHS 的 WebAssembly 版） | 1.8.0 | MIT | 網頁版／更新包、單機版 | 網頁版 highs.wasm；單機版 程式/node_modules/highs |
+| HiGHS 求解器（編譯在 highs.wasm 內） | 隨 highs 1.8.0 | MIT | 網頁版／更新包、單機版 | highs.wasm 的內容；wasm 另含 Emscripten 執行階段（MIT／NCSA 雙授權） |
+| Noto Sans TC 字型（@fontsource 封裝） | 5.3.1 | OFL-1.1 | 網頁版／更新包、單機版 | 網頁版與單機版畫面資料夾 fonts/（只帶 400／500／700 的 woff2，不改字型內容） |
+| Node.js 執行環境（node.exe） | v22.22.0（scripts/package-windows.ts 的 NODE_VERSION） | MIT（含 V8、OpenSSL、ICU 等，授權全文在 Node 官方 LICENSE） | 單機版 | 單機版 程式/node.exe；打包時一併放入 Node 官方的 LICENSE 到 程式/LICENSE |
+
+## 各元件的授權義務
+
+### React 19.2.9
+
+- 授權：MIT
+- 版權：Copyright (c) Meta Platforms, Inc. and affiliates.
+- 義務：MIT：散布時附上版權聲明與授權全文（本檔）。
+
+### React DOM 19.2.9
+
+- 授權：MIT
+- 版權：Copyright (c) Meta Platforms, Inc. and affiliates.
+- 義務：MIT：同上。
+
+### Scheduler（React 相依） 0.27.0
+
+- 授權：MIT
+- 版權：Copyright (c) Meta Platforms, Inc. and affiliates.
+- 義務：MIT：同上。
+
+### @xmldom/xmldom 0.9.12
+
+- 授權：MIT
+- 版權：Copyright 2019 - present Christopher J. Brody and other contributors; Copyright 2012 - 2017 @jindw and other contributors
+- 義務：MIT：同上。
+
+### fflate 0.8.3
+
+- 授權：MIT
+- 版權：Copyright (c) 2026 Arjun Barrett
+- 義務：MIT：同上。
+
+### highs（highs-js，HiGHS 的 WebAssembly 版） 1.8.0
+
+- 授權：MIT
+- 版權：Copyright (c) 2023 highs-js
+- 義務：MIT：同上。單機版 程式/node_modules/highs/LICENSE 原樣隨附。
+
+### HiGHS 求解器（編譯在 highs.wasm 內） 隨 highs 1.8.0
+
+- 授權：MIT
+- 版權：Copyright (c) HiGHS（愛丁堡大學等貢獻者；上游 https://github.com/ERGO-Code/HiGHS 的 LICENSE.txt）
+- 義務：MIT：本檔列明版權人與授權全文即可滿足；上游為 MIT，無須署名之外的額外義務。
+
+### Noto Sans TC 字型（@fontsource 封裝） 5.3.1
+
+- 授權：OFL-1.1
+- 版權：Copyright (c) Google Inc.（Noto Sans TC，Source Han Sans 衍生；Reserved Font Name 依 OFL 授權書）
+- 義務：OFL-1.1：可隨軟體散布與嵌入；須隨附版權聲明與授權全文（fonts/OFL.txt 與本檔），不得單獨販售字型本身，修改版不得沿用保留字型名稱。本專案不修改字型，只做分檔切片（官方原樣）。
+
+### Node.js 執行環境（node.exe） v22.22.0（scripts/package-windows.ts 的 NODE_VERSION）
+
+- 授權：MIT（含 V8、OpenSSL、ICU 等，授權全文在 Node 官方 LICENSE）
+- 版權：Copyright Node.js contributors
+- 義務：node.exe 內含多個第三方元件，授權全文集中在 Node 官方 LICENSE，已隨 node.exe 放在同一資料夾，不可移除。
+
+## 不在發布檔內的東西
+
+- devDependencies（vitest、vite、tsx、typescript、esbuild、@types/*、playwright 等）：只用於本機開發、測試與建置，不在任何發布檔內。
+- Edge／Chrome 瀏覽器：使用者電腦原有的軟體，不隨發布檔散布。
+
+## 授權全文
+
+### React、React DOM、Scheduler（React 相依）
+
+```text
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### @xmldom/xmldom
+
+```text
+Copyright 2019 - present Christopher J. Brody and other contributors, as listed in: https://github.com/xmldom/xmldom/graphs/contributors
+Copyright 2012 - 2017 @jindw <jindw@xidea.org> and other contributors, as listed in: https://github.com/jindw/xmldom/graphs/contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+### fflate
+
+```text
+MIT License
+
+Copyright (c) 2026 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### highs（highs-js，HiGHS 的 WebAssembly 版）
+
+```text
+MIT License
+
+Copyright (c) 2023 highs-js
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Noto Sans TC 字型（@fontsource 封裝）
+
+```text
+Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+```
