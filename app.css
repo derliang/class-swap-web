@@ -2986,3 +2986,19 @@ details.search-opts { border: 1px solid var(--line); border-radius: var(--radius
 .cs-wk-sample.is-sub { box-shadow: inset 0 0 0 calc(0.25 * var(--mm)) var(--ink), inset 0 0 0 calc(0.8 * var(--mm)) var(--surface), inset 0 0 0 calc(1.05 * var(--mm)) var(--ink); font-weight: 700; }
 .cs-wk-sample.is-closed { background: repeating-linear-gradient(135deg, transparent 0 calc(0.9 * var(--mm)), var(--ink) calc(0.9 * var(--mm)) calc(1 * var(--mm))); }
 .cs-wk-foot { margin: calc(1 * var(--mm)) 0 0; font-size: calc(6 * var(--pt)); color: var(--ink-2); }
+
+/* 示範資料（Issue 498，稿 DemoData） */
+.cs-demo-offer { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.cs-demo-banner + .cs-card { margin-top: 10px; }
+.cs-demo-offer > b, .cs-demo-offer .cs-demo-row > b { font-size: 16px; }
+.cs-demo-offer ul { margin: 0; padding-left: 20px; }
+.cs-demo-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cs-demo-banner { flex-wrap: wrap; }
+.cs-demo-short { display: none; }
+.cs-demo-steps { list-style: none; margin: 8px 0 0; padding: 0; }
+.cs-demo-steps li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.cs-demo-steps li > div { flex: 1; min-width: 0; }
+.cs-demo-no { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 12px; background: var(--accent); color: var(--surface); font-size: 13px; font-weight: 700; line-height: 1; }
+.cs-paper-mark { position: absolute; left: 0; right: 0; bottom: calc(3 * var(--mm)); text-align: center; font-size: calc(8 * var(--pt)); color: var(--ink-2); }
+@media (max-width: 520px) { .cs-demo-long { display: none; } .cs-demo-short { display: inline; } }
+a.cs-mi { text-decoration: none; }
