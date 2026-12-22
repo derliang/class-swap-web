@@ -1385,6 +1385,8 @@ button.big { font-size: 1.05em; padding: 8px 18px; }
 .cs-settings { max-width: 1392px; width: 100%; margin: 0 auto; box-sizing: border-box; gap: var(--space-5); padding-bottom: calc(var(--space-6) * 2); }
 .cs-settings-title { display: flex; flex-direction: column; gap: var(--space-1); }
 .cs-settings-title h1 { margin: 0; }
+.cs-settings-title { position: relative; padding-right: 96px; }
+.cs-settings-title .cs-help-btn { position: absolute; top: 0; right: 0; }
 .cs-settings-card { overflow: hidden; }
 .cs-settings-band { padding-top: var(--space-4); background: var(--surface-sunk); }
 .cs-settings-band .cs-tabs { padding: 0 var(--space-6); }
@@ -3082,3 +3084,66 @@ a.cs-mi { text-decoration: none; }
 .ft-table th, .ft-table td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); }
 .ft-table th { background: var(--surface-sunk); border-top: 0; }
 .ft-table tr.is-gone { color: var(--muted); }
+
+/* 重新匯入差異（UI-12，稿 ReimportDiff） */
+.cs-rd { display: flex; flex-direction: column; gap: var(--space-4); }
+.cs-rd-body { display: flex; flex-direction: column; gap: 12px; padding-top: var(--space-5); }
+.cs-rd-steps { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.cs-rd-steps li { display: flex; align-items: center; gap: 8px; }
+.cs-rd-steps i { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 12px; background: var(--surface-sunk); font-style: normal; font-size: 13px; font-weight: 700; }
+.cs-rd-steps .is-now { color: var(--ink); font-weight: 700; }
+.cs-rd-steps .is-now i { background: var(--accent); color: var(--surface); }
+.cs-rd-steps .is-done i { background: var(--ok-soft); color: var(--ok-text); }
+.cs-rd-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.cs-rd-stats > div { display: flex; flex-direction: column; min-width: 110px; padding: 10px 14px; border-radius: var(--radius-md); background: var(--surface-sunk); }
+.cs-rd-stats b { font-size: 24px; line-height: 28px; }
+.cs-rd-seg { flex-wrap: wrap; }
+.cs-rd-table { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
+.cs-rd-row { display: grid; grid-template-columns: 32px 56px 150px minmax(0, 1fr) minmax(0, 1.1fr) 150px; gap: 10px 12px; align-items: center; padding: 6px 12px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.cs-rd-row.is-head { border-top: 0; padding: 8px 12px; background: var(--surface-sunk); font-size: 13px; font-weight: 700; }
+.cs-rd-row .cs-check { position: relative; }
+.cs-rd-box { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.cs-rd-box:focus-visible + i { outline: 2px solid var(--select); outline-offset: 2px; }
+.cs-rd-where b, .cs-rd-where .caption, .cs-rd-now b, .cs-rd-now .caption { display: block; }
+.cs-rd-was { color: var(--muted); }
+.cs-rd-hit .cs-tag { height: auto; min-height: 24px; white-space: normal; }
+.cs-rd-grouphead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; min-height: var(--target-min); padding: 6px 12px; border: 0; border-top: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.cs-rd-grouphead:hover { background: var(--surface-sunk); }
+.cs-rd-more { padding: 10px 12px; border-top: 1px solid var(--line); color: var(--muted); }
+.cs-notice.cs-rd-note { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 16px; }
+.cs-rd .cs-actionbar { border: 1px solid var(--line); border-radius: var(--radius-md); }
+.cs-ir-listhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 16px 0; }
+@media (max-width: 760px) {
+  .cs-settings-sub:has(> .cs-rd) { padding: var(--space-3); }
+  .cs-rd .cs-notice { flex-wrap: wrap; }
+  .cs-rd-row { grid-template-columns: 32px auto minmax(0, 1fr); gap: 4px 10px; }
+  .cs-rd-row.is-head { display: none; }
+  .cs-rd-row > .cs-check { grid-row: 1 / span 4; }
+  .cs-rd-where b, .cs-rd-where .caption { display: inline; }
+  .cs-rd-was, .cs-rd-now, .cs-rd-hit { grid-column: 2 / -1; }
+  .cs-rd-now b::before { content: "→ "; }
+  .cs-rd-hit:empty { display: none; }
+  .cs-rd .cs-actionbar { position: static; padding: 12px; }
+}
+
+/* 使用說明（Issue 508，稿 HelpEntry）：標題列右上的入口與右側抽屜。 */
+.cs-help-btn { flex: none; margin-left: auto; }
+.cs-help-row { display: flex; align-items: flex-start; gap: 8px; }
+.cs-help-btn.is-floating { position: fixed; top: 10px; right: 16px; z-index: 20; min-height: 44px; }
+.cs-help-btn.is-floating ~ .cs-early-settings { right: 112px; }
+.cs-help { position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100vw; z-index: 45; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; background: var(--surface); border-left: 1px solid var(--line-strong); box-shadow: var(--shadow-pop); }
+.cs-help-head { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.cs-help-head .cs-sp { flex: 1; }
+.cs-help-head a.cs-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.cs-help .cs-select { flex: none; width: 100%; }
+.cs-help-body { flex: 1; min-height: 0; overflow-y: auto; font-size: 15px; line-height: 26px; overflow-wrap: anywhere; }
+.cs-help-body h2 { font-size: 18px; margin: 0 0 8px; }
+.cs-help-body h3 { font-size: 16px; margin: 16px 0 4px; }
+.cs-help-body img { display: block; max-width: 100%; height: auto; margin: 10px 0 4px; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.cs-help-body figure { margin: 0; }
+.cs-help-body figcaption { font-size: 13px; color: var(--muted); }
+.cs-help-body ul, .cs-help-body ol { padding-left: 22px; }
+.cs-help-body .note { background: var(--warn-soft); color: var(--warn-text); border-radius: var(--radius-md); padding: 8px 12px; margin: 10px 0; }
+.cs-help-body table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.cs-help-body th, .cs-help-body td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+@media (max-width: 480px) { .cs-help { width: 100vw; border-left: 0; } }
