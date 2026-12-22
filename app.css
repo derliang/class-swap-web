@@ -3185,3 +3185,35 @@ a.cs-mi { text-decoration: none; }
 .cs-diag .cs-dialog-body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .cs-diag-text { margin: 0; max-height: 320px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 20px; background: var(--surface-sunk); border-radius: var(--radius-md); padding: var(--space-3); color: var(--ink); }
 .cs-diag-note { display: flex; flex-direction: column; gap: 4px; }
+
+/* DA-13 步驟 3 行事曆來源（稿 docs/介面設計/稿/WizardCalendar.dc.html）：首次使用與開新學期第 4 步共用；只用既有 token。 */
+.cs-tcs { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cs-tcs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; align-items: start; }
+.cs-tcs .cs-card-head h3 { margin: 0; padding: 0; font-size: 16px; line-height: 24px; }
+.cs-dialog-foot > .caption { align-self: center; }
+.cs-tcs .cs-card { min-width: 0; }
+.cs-tcs-body { display: flex; flex-direction: column; gap: 10px; }
+.cs-tcs-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cs-tcs-row .cs-sp { flex: 1; }
+.cs-tcs-name { min-width: 0; overflow-wrap: anywhere; }
+.cs-tcs-options { display: flex; flex-direction: column; gap: 4px; }
+.cs-tcs-radio { align-items: flex-start; height: auto; min-height: 44px; padding: 8px 0; white-space: normal; }
+.cs-tcs-radio > i { flex: none; margin-top: 2px; }
+.cs-tcs-radio small { display: block; }
+.cs-tcs .cs-check input:focus-visible + i { outline: 3px solid var(--select); outline-offset: 2px; }
+.cs-tcs-fail { display: flex; flex-direction: column; gap: 6px; }
+.cs-tcs .cs-notice { padding: 8px 12px; flex-wrap: wrap; }
+.cs-tcs-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.cs-tcs-dates .field { margin: 0; max-width: none; min-width: 0; }
+.cs-tcs-date input.is-cal { border-color: var(--ok); }
+.cs-tcs-warn { color: var(--warn-text); }
+.cs-tcs-bad { color: var(--danger-text); }
+.cs-tcs-sum summary { cursor: pointer; min-height: 32px; font-size: var(--fs-control-sm); color: var(--ink-2); }
+.cs-tcs-table .cs-table th { padding: 0 12px; }
+.cs-calp-outside { margin-left: 6px; }
+.cs-tcs-table { max-height: 320px; overflow: auto; margin: 6px 0; border: 1px solid var(--line); border-radius: var(--radius-md); }
+@media (max-width: 480px) {
+  .cs-tcs-table thead { display: none; }
+  .cs-tcs-table tr { display: block; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .cs-tcs-table .cs-table td { display: block; height: auto; padding: 2px 0; border: 0; }
+}
