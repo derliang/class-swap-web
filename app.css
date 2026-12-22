@@ -1104,6 +1104,7 @@ details.cell-event summary { cursor: pointer; font-weight: 600; }
 .board-table tr.past td { color: var(--muted); }
 .patrol-table th[scope='row'] { white-space: nowrap; color: var(--ink); background: var(--surface); }
 .patrol-table td { min-width: 90px; font-size: var(--fs-caption); }
+.patrol-table tr { break-inside: avoid; }
 .pe { padding: 1px 3px; border-radius: 4px; margin: 1px 0; }
 .pe.pe-changed { outline: 2px solid var(--warn); }
 .pe.pe-off { background: var(--tab-back); }
@@ -3002,3 +3003,82 @@ details.search-opts { border: 1px solid var(--line); border-radius: var(--radius
 .cs-paper-mark { position: absolute; left: 0; right: 0; bottom: calc(3 * var(--mm)); text-align: center; font-size: calc(8 * var(--pt)); color: var(--ink-2); }
 @media (max-width: 520px) { .cs-demo-long { display: none; } .cs-demo-short { display: inline; } }
 a.cs-mi { text-decoration: none; }
+
+/* 為什麼沒有○○老師（Issue 507，稿 WhyNot） */
+.wn-entry { padding: var(--space-4); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.wn-entry > b { font-size: 15px; }
+.wn-open, .wn-link { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.wn-link:disabled { cursor: default; opacity: 0.6; }
+.wn-open { display: inline-flex; align-items: center; gap: 6px; }
+.wn-cap { font-size: 13px; line-height: 20px; color: var(--muted); }
+.cs-dialog.wn-dlg { width: 860px; max-width: calc(100vw - var(--space-8)); max-height: 84vh; display: flex; flex-direction: column; }
+.cs-dialog.wn-dlg .cs-dialog-body { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
+.cs-dialog.wn-dlg .cs-dialog-body > * { flex: none; }
+.wn-who { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.wn-who-label { font-size: var(--fs-control-sm); font-weight: 500; }
+.wn-who-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 200px; height: auto; min-height: var(--target-min); cursor: pointer; }
+.wn-who-btn .cs-person b { font-size: 16px; }
+.cs-menu.wn-pop { position: absolute; top: calc(100% + var(--space-1)); left: 0; z-index: 30; }
+.wn-pop-list { max-height: 300px; overflow: auto; display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.wn-pop-list .cs-mi { flex: none; }
+.wn-sum { display: flex; flex-wrap: wrap; gap: 8px; }
+.wn-box { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
+.wn-grp { padding: 8px 16px; background: var(--surface-sunk); font-size: 13px; line-height: 20px; font-weight: 700; color: var(--ink-2); border-top: 1px solid var(--line); }
+.wn-grp:first-child { border-top: 0; }
+.wn-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 190px; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); align-items: start; font-size: var(--fs-control-sm); line-height: 22px; }
+.wn-slot { display: flex; flex-direction: column; }
+.wn-slot b { font-size: 15px; color: var(--ink); }
+.wn-slot span { font-size: 13px; color: var(--muted); }
+.wn-why { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.wn-tag { text-align: right; }
+.wn-link { font-size: var(--fs-control-sm); white-space: nowrap; }
+.wn-run { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.wn-pbar { width: 100%; height: 10px; border-radius: 5px; background: var(--tab-back); overflow: hidden; }
+.wn-pbar i { display: block; height: 100%; background: var(--select); }
+.wn-deep { margin-right: auto; }
+@media (max-width: 720px) { .wn-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } .wn-tag { text-align: left; } }
+
+/* 首頁「現在這一節」（Issue 504，稿 HomeNow） */
+.hn-card { position: relative; }
+.hn-card .cs-card-head { flex-wrap: wrap; row-gap: 8px; }
+.hn-card .cs-card-body { display: flex; flex-direction: column; gap: 12px; }
+.hn-hidden { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hn-seg { display: none; align-self: flex-start; }
+.hn-part { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.hn-ph { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hn-ph h4 { margin: 0; font-size: 16px; }
+.hn-gh { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 6px 0 2px; }
+.hn-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.hn-t { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-control-sm); line-height: 20px; text-align: left; min-width: 0; cursor: pointer; }
+.hn-t b { font-size: 15px; }
+.hn-t.is-free { background: var(--surface-sunk); color: var(--muted); }
+.hn-t.is-chg { border-width: 2px; padding: 7px 9px; }
+.hn-t.is-chg.is-swap { border-color: var(--swap); background: var(--swap-soft); }
+.hn-t.is-chg.is-holiday { border-color: var(--holiday); background: var(--holiday-soft); }
+.hn-pop { position: fixed; right: 24px; bottom: 24px; z-index: 30; }
+.hn-pop-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 1100px) { .hn-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .hn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hn-seg { display: inline-flex; }
+  .hn-part.hn-other { display: none; }
+}
+
+/* 空出來的老師（Issue 505，稿 FreeTeachers） */
+.ft-sec { display: flex; flex-direction: column; gap: 6px; }
+.ft-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ft-dialog { width: min(860px, 100%); max-height: 90vh; box-sizing: border-box; display: flex; flex-direction: column; }
+.ft-body { display: flex; flex-direction: column; gap: 12px; overflow: auto; min-height: 0; }
+.ft-dates { flex-wrap: wrap; }
+.ft-slot { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.ft-grp { display: flex; flex-direction: column; gap: 6px; }
+.ft-grp > b { font-size: 13px; color: var(--ink-2); }
+.ft-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.ft-ch { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); font-size: var(--fs-control-sm); }
+.ft-ch.is-gone { color: var(--muted); background: var(--surface-sunk); }
+.ft-ch.is-gone b { text-decoration: line-through; }
+.ft-ch .cs-tag { height: 20px; }
+.ft-table { width: 100%; border-collapse: collapse; font-size: var(--fs-control-sm); }
+.ft-table th, .ft-table td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); }
+.ft-table th { background: var(--surface-sunk); border-top: 0; }
+.ft-table tr.is-gone { color: var(--muted); }
