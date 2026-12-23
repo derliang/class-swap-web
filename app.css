@@ -3313,3 +3313,106 @@ button.cs-tag.cs-calp-swaptag { display: block; width: 100%; height: auto; paddi
   .cs-calp-editor .cs-form.is-swap { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .cs-calp-editor .cs-form.is-swap > label, .cs-calp-editor .cs-form.is-swap > .cs-form-label { padding-top: 6px; }
 }
+
+/* =====================================================================
+   Issue 551 認不出是哪一班的頁：選班級後補讀那一頁（稿 ImportReread）。只用既有設計變數與元件。
+   ===================================================================== */
+.cs-rr { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.cs-rr-step, .cs-rr-says { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cs-rr-step h4 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; line-height: 24px; color: var(--ink); }
+.cs-rr-step h4 i { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-sunk); border: 1px solid var(--line); font-size: 13px; font-style: normal; font-weight: 700; }
+.cs-rr-classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+.cs-rr-class { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-md); cursor: pointer; }
+.cs-rr-class.is-on { border-color: var(--select); }
+.cs-rr-class input[type='radio'] { flex: none; width: 18px; height: 18px; margin: 3px 0 0; }
+.cs-rr-class > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.cs-rr-class small, .cs-rr-say small, .cs-rr-table small { font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.cs-rr-class select { width: 100%; min-width: 0; }
+.cs-rr-file { flex-wrap: wrap; }
+.cs-rr-drop b { overflow-wrap: anywhere; }
+.cs-rr-say { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.cs-rr-say.is-ok { color: var(--ok-text); }
+.cs-rr-say.is-warn { color: var(--warn-text); }
+.cs-rr-say.is-danger { color: var(--danger-text); }
+.cs-rr-block, .cs-notice.cs-rr-block { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.cs-rr-days { display: none; }
+.cs-rr-tablewrap { width: 100%; max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.cs-rr-table { width: 100%; table-layout: fixed; border: 0; }
+.cs-rr-table th, .cs-rr-table td { height: auto; padding: 6px 8px; vertical-align: top; overflow-wrap: anywhere; }
+.cs-rr-table th:first-child { width: 72px; }
+.cs-rr-table td b, .cs-rr-table td small { display: block; }
+.cs-rr-table td b { font-size: 14px; line-height: 20px; color: var(--ink); }
+.cs-rr-table td.is-warn { background: var(--warn-soft); }
+.cs-rr-table td.is-warn small { color: var(--warn-text); }
+.cs-rr-warns { width: 100%; }
+.cs-rr-warns summary { cursor: pointer; color: var(--warn-text); min-height: 32px; }
+@media (max-width: 480px) {
+  .cs-dialog:has(.cs-rr) .cs-btn { min-height: 44px; }
+  .cs-rr-days { display: flex; width: 100%; }
+  .cs-rr-days button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; }
+  .cs-rr-days button.is-current { background: var(--ink); color: var(--surface); font-weight: 700; }
+  .cs-rr-table .is-day:not(.is-on) { display: none; }
+}
+
+/* Issue 555 窄螢幕與主選單小跑版（放檔尾：上面的設計系統共用區段要和 bundle.css 一致）。 */
+/* 1280～1339px：完整模式的主選單收緊一點，不超出畫面。 */
+@media (min-width: 1280px) and (max-width: 1339px) { .cs-nav:not(.is-compact):not(.is-more) .cs-nav-item { padding: 0 8px; } }
+/* 月檢視七欄在手機上太窄：保持可讀的欄寬，左右捲動。 */
+.cs-month-scroll { overflow-x: auto; }
+@media (max-width: 599px) { .cs-month { min-width: 640px; } }
+/* 調課單固定資料：窄螢幕改上下排，表格在自己的框內左右捲動。 */
+@media (max-width: 899px) {
+  .cs-notice-grid { grid-template-columns: minmax(0, 1fr); }
+  /* position: relative：表格裡的隱藏勾選框是 absolute，不加會跑出捲動框撐寬整頁。 */
+  .cs-notice-items, .cs-notice-preview { position: relative; min-width: 0; overflow-x: auto; }
+}
+
+/* 暫存方案頁窄螢幕：頁首與卡片標題可換行，不擠成直排（放檔尾：上面的設計系統共用區段要和 bundle.css 一致）。 */
+@media (max-width: 699px) {
+  .cs-pend-card .cs-card-head, .cs-pend-foot { flex-wrap: wrap; }
+  .cs-pend-card .cs-card-head h2 { flex: 1 1 200px; min-width: 0; }
+  .cs-pend-card .cs-card-head { height: auto; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+  .cs-pend-body { grid-template-columns: minmax(0, 1fr); padding: var(--space-3); }
+  .cs-pend-move { grid-template-columns: 24px 24px minmax(0, 1fr); }
+  .cs-pend-to { grid-column: 3; }
+}
+/* 巡堂表只印當天、沒附分組單時，導覽列與回首頁也不印。 */
+@media print { body:has(.patrol-table) .app > :not(:has(.patrol-table)) { display: none !important; } }
+
+/* Issue 563、564 窄螢幕（含暫存方案頁）：橫排放不下就換行、左右欄改上下排，不把文字擠成直排。 */
+.cs-pagehead:not(.cs-cmp-head) h1 { white-space: nowrap; }
+.cs-kv-row { flex-wrap: wrap; }
+.cs-kv-val { flex-basis: 130px; }
+.cs-tablewrap.is-scroll { overflow-x: auto; }
+@media (max-width: 899px) {
+  .cs-pagehead, .cs-card-head { flex-wrap: wrap; }
+  .cs-pagehead-sub { order: 1; flex-basis: 100%; }
+  .cs-card-head { height: auto; min-height: 48px; padding-top: var(--space-2); padding-bottom: var(--space-2); }
+  .cs-card-head h2 { flex: 1 1 auto; min-width: 6em; }
+  .cs-cols > [class*='cs-span-'] { grid-column: 1 / -1; }
+  .cs-leave-add-grid { grid-template-columns: minmax(0, 1fr); }
+  .cs-leave-affect { border-left: 0; border-top: 1px solid var(--line); }
+  .cs-leave-who, .cs-leave-add-foot, .cs-list-add, .cs-sched-weeknav { flex-wrap: wrap; }
+  .cs-leave-who .cs-picker { flex-basis: 180px; min-width: 0; }
+  .cs-picker input { min-width: 0; }
+  .cs-leave-add-foot > .caption { flex: 1 1 200px; }
+  .cs-sched-weeknav { border-right: 0; }
+  .cs-print-period .cs-seg { flex-wrap: wrap; max-width: 100%; }
+  .cs-sched-empty { padding: var(--space-5) var(--space-3); }
+  .cs-hist-cols { grid-template-columns: minmax(0, 1fr); }
+  .cs-sched-cols { flex-direction: column; align-items: stretch; }
+  .cs-sched-side, .cs-sched-panel { width: auto; }
+  .cs-sched-grids { overflow-x: auto; }
+  .cs-print-cols { grid-template-columns: minmax(0, 1fr); }
+  .cs-print-preview { position: static; }
+  .cs-kind-tools, .cs-print-inline { flex-wrap: wrap; max-width: 100%; }
+  .cs-print-inline .cs-seg { flex-wrap: wrap; max-width: 100%; }
+}
+/* 設定列的說明文字放不下就換行（1024px 也會遇到）；請假天數表在窄一點的欄裡讓出名稱欄。 */
+.cs-set-row { flex-wrap: wrap; }
+.cs-set-row > span { flex: 0 1 auto; min-width: min(200px, 100%); }
+@media (max-width: 1100px) { .cs-days-head, .cs-dayrow { grid-template-columns: 116px minmax(0, 1fr) 40px 88px; } }
+/* Issue 564：版本表格欄位多，窄一點時讓它用整個卡片寬。 */
+@media (max-width: 1100px) { .cs-set:has(.cs-tablewrap.is-scroll) { grid-template-columns: minmax(0, 1fr); } }
+/* 首頁週表在手機上每欄太窄、日期標題折成三行：改成一天一列（欄數寫在元素上，所以要 !important）。 */
+@media (max-width: 599px) { .cs-home-week { grid-template-columns: minmax(0, 1fr) !important; } }
