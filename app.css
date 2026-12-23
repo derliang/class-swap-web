@@ -1297,6 +1297,8 @@ button.big { font-size: 1.05em; padding: 8px 18px; }
 .cs-calp-title .body { color: var(--muted); }
 .cs-calp-cols { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--space-6); align-items: start; }
 .cs-calp-cols.is-wide { grid-template-columns: minmax(0, 1fr); }
+/* 窄畫面：右側卡片排到月曆下面，不然月曆那欄被壓到 0 寬、卡片蓋在上面。 */
+@media (max-width: 900px) { .cs-calp-cols { grid-template-columns: minmax(0, 1fr); } }
 .cs-calp-main { position: relative; min-width: 0; overflow: visible; }
 .cs-calp-side { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
 .cs-calp-period { margin: 0 var(--space-1); min-width: 128px; text-align: center; }
@@ -2468,6 +2470,35 @@ details.search-opts { border: 1px solid var(--line); border-radius: var(--radius
 .cs-ir-side { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; background: var(--surface-sunk); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .cs-ir-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 1000px) { .cs-ir-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-ir-body { grid-template-columns: minmax(0, 1fr); } .cs-ir-list { border-right: 0; border-bottom: 1px solid var(--line); max-height: 360px; } }
+
+/* 手機寬：左右與間距收窄，375px 時搜尋與帳號鈕留在畫面內。 */
+@media (max-width: 479px) { .cs-nav.is-more { padding: 0 var(--space-2); } .cs-nav.is-more .cs-brand { margin-right: 0; } .cs-nav.is-more .cs-nav-user { padding: 0 4px; } .cs-nav.is-more .cs-nav-more .cs-nav-item:not(.is-current) .cs-nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .cs-nav.is-more .cs-nav-pop:not(.is-narrow), .cs-nav.is-more .cs-nav-menu { position: fixed; top: var(--nav-height); left: var(--space-2); right: var(--space-2); width: auto; min-width: 0; } }
+
+/* 人工糾錯紀錄（Issue 214，ui/corrections.tsx；稿 Learning） */
+.cs-ir-known { flex-wrap: wrap; padding: 8px 16px; }
+.cs-ir-only { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--run-soft); color: var(--run-text); border-bottom: 1px solid var(--line); }
+.cs-cor-suggest { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: var(--radius-md); color: var(--run-text); border: 1px solid var(--run); background: var(--run-soft); font-size: var(--fs-control-sm); line-height: 22px; }
+.cs-cor-suggest b { font-size: 15px; }
+.cs-cor-form { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cs-cor-facts { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--surface-sunk); font-size: var(--fs-control-sm); line-height: 22px; overflow-wrap: anywhere; }
+.cs-cor-remember { min-height: 32px; }
+.cs-cor { gap: 10px; }
+.cs-cor-cells { margin: 0 0 8px; padding-left: 18px; max-height: 320px; overflow: auto; }
+.cs-cor-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.cs-cor-find { max-width: 220px; }
+.cs-cor-empty { display: flex; flex-direction: column; gap: 4px; }
+.cs-cor-open { padding: 0; border: 0; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.cs-cor-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .cs-cor-bar .cs-seg { display: flex; width: 100%; }
+  .cs-cor-bar .cs-seg button { flex: 1 1 auto; min-width: 0; padding: 0 4px; font-size: 14px; }
+  .cs-cor-find { max-width: none; width: 100%; }
+  .cs-cor-table.cs-table { border: 0; }
+  .cs-cor-table tr { cursor: pointer; }
+  .cs-cor-table td { height: auto; }
+  .cs-cor-table td:first-child { display: block; text-align: left; }
+  .cs-cor-table td:first-child::before { content: none; }
+}
 
 /* 選檔欄位 FilePick（Q26，ui/filePick.tsx）：原生 input 藏起來，由「選擇檔案」按鈕開啟 */
 .cs-filepick-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
