@@ -1112,10 +1112,51 @@ details.cell-event summary { cursor: pointer; font-weight: 600; }
 .pe.pe-busy { background: var(--warn-soft); color: var(--warn-text); }
 .pe.pe-fill { background: var(--info-soft); }
 .pe-note { font-size: var(--fs-caption); color: var(--muted); }
+.boards .chip:disabled { opacity: 0.5; cursor: not-allowed; }
+/* 分組巡堂單 */
+.group-table { width: 100%; }
+.group-table .group-slot th { background: var(--tab-back); color: var(--ink); font-weight: 700; text-align: left; }
+.group-table .group-row.changed .g-note { outline: 2px solid var(--warn); outline-offset: -2px; }
+.group-table .group-sub { display: none; }
+.group-table tr { break-inside: avoid; }
+@media screen and (max-width: 600px) {
+  .group-table, .group-table tbody, .group-table .group-slot, .group-table .group-slot th, .group-table .group-sub td { display: block; }
+  .group-table { background: transparent; }
+  .group-table thead { display: none; }
+  .group-table .group-slot th, .group-table .group-sub td { border: 0; }
+  .group-table .group-slot { margin-top: 10px; }
+  .group-table .group-sub { display: block; color: var(--muted); }
+  .group-table .group-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; grid-template-areas: 'teacher room' 'subject subject' 'group classes' 'note note'; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 8px 10px; margin-top: 6px; }
+  .group-table .group-row td { border: 0; padding: 0; }
+  .group-table .g-teacher { grid-area: teacher; font-weight: 700; }
+  .group-table .g-room { grid-area: room; text-align: right; }
+  .group-table .g-subject { grid-area: subject; }
+  .group-table .g-group { grid-area: group; color: var(--muted); }
+  .group-table .g-classes { grid-area: classes; color: var(--muted); text-align: right; }
+  .group-table .g-note { grid-area: note; color: var(--warn-text); }
+  .group-table .group-row.changed .g-note { outline: 0; }
+  .group-table .group-row.shared .g-group, .group-table .group-row.shared .g-classes { display: none; }
+}
+/* 巡堂表整週與分組單的列印：只有這兩種另外排版，A4 橫向 */
+.print-only { display: none; }
+@page patrol-land { size: A4 landscape; margin: 10mm; }
 @media print {
   .top, .no-print { display: none !important; }
   .app { height: auto; }
   .page.boards { padding: 0; overflow: visible; }
+  .print-only { display: block; }
+  /* 版面名稱要套在整頁：只套在 .patrol-print 上，前面會多出一張直向空白頁 */
+  body:has(.patrol-print) { page: patrol-land; }
+  /* 導覽列、回首頁與提醒列不印到紙上 */
+  body:has(.patrol-print) .app > :not(:has(.patrol-print)) { display: none !important; }
+  .patrol-page + .patrol-page { break-before: page; }
+  .patrol-print table { width: 100%; font-size: 11px; line-height: 15px; margin: 0; }
+  .patrol-print th, .patrol-print td { padding: 2px 5px; }
+  .patrol-print .muted, .patrol-print .pe-note { font-size: 10px; }
+  .patrol-print tr { break-inside: avoid; }
+  .patrol-print th[scope='row'] { white-space: nowrap; color: var(--ink); background: var(--surface); }
+  .patrol-print .patrol-title th { background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 700; text-align: left; border: 0; border-bottom: 2px solid var(--ink); }
+  .patrol-print .group-table tbody { break-inside: avoid; }
 }
 
 /* 登記前的影響清單 */
