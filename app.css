@@ -3217,3 +3217,27 @@ a.cs-mi { text-decoration: none; }
   .cs-tcs-table tr { display: block; padding: 8px 12px; border-bottom: 1px solid var(--line); }
   .cs-tcs-table .cs-table td { display: block; height: auto; padding: 2px 0; border: 0; }
 }
+
+/* =====================================================================
+   Issue 502 上課日對調（稿 DaySwap）：編輯視窗的預檢結果、行事曆格子與課表欄標題的標示。只用既有設計變數與元件。
+   ===================================================================== */
+.cs-swap-res { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.cs-swap-pv { display: flex; flex-direction: column; gap: 6px; }
+.cs-swap-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.cs-swap-cards .cs-card { padding: 10px 12px; font-size: 13px; line-height: 22px; }
+.cs-swap-cards .cs-card b { margin-right: 6px; font-size: 15px; }
+.cs-notice.cs-swap-group { display: block; padding: var(--space-3) var(--space-4); }
+.cs-swap-group ul { margin: var(--space-1) 0 0; padding-left: 18px; line-height: 24px; }
+.cs-swap-group .cs-link-btn { margin-left: 6px; }
+.cs-swap-day { font-size: 13px; line-height: 20px; }
+button.cs-tag.cs-calp-swaptag { display: block; width: 100%; height: auto; padding: 4px 6px; border: 0; font: inherit; font-size: 12px; line-height: 16px; font-weight: 700; text-align: left; white-space: normal; cursor: pointer; }
+.cs-calp-swaptag.is-lit { outline: 2px solid var(--select); outline-offset: 1px; }
+.cs-tt-head .cs-tt-swap { display: block; width: fit-content; max-width: 100%; height: auto; margin: 2px auto 0; padding: 2px 6px; white-space: normal; }
+.cs-tt-head:has(.cs-tt-swap) { height: auto; min-height: 48px; padding: 6px 4px; }
+@media (max-width: 480px) {
+  .cs-swap-long { display: none; }
+  .cs-calp-ed-foot { flex-wrap: wrap; }
+  .cs-calp-ed-foot > .caption { flex-basis: 100%; }
+  .cs-calp-editor .cs-form.is-swap { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .cs-calp-editor .cs-form.is-swap > label, .cs-calp-editor .cs-form.is-swap > .cs-form-label { padding-top: 6px; }
+}
