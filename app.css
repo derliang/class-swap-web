@@ -3414,5 +3414,7 @@ button.cs-tag.cs-calp-swaptag { display: block; width: 100%; height: auto; paddi
 @media (max-width: 1100px) { .cs-days-head, .cs-dayrow { grid-template-columns: 116px minmax(0, 1fr) 40px 88px; } }
 /* Issue 564：版本表格欄位多，窄一點時讓它用整個卡片寬。 */
 @media (max-width: 1100px) { .cs-set:has(.cs-tablewrap.is-scroll) { grid-template-columns: minmax(0, 1fr); } }
+/* Issue 593：備份清單在 970px 左右原因欄被擠成一字一行；同樣讓它用整個卡片寬（≤600px 由 cs-cardify 排成卡片）。 */
+@media (max-width: 1100px) { .cs-set:has(.cs-bk-table) { grid-template-columns: minmax(0, 1fr); } }
 /* 首頁週表在手機上每欄太窄、日期標題折成三行：改成一天一列（欄數寫在元素上，所以要 !important）。 */
 @media (max-width: 599px) { .cs-home-week { grid-template-columns: minmax(0, 1fr) !important; } }
