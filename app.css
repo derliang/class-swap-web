@@ -3418,3 +3418,33 @@ button.cs-tag.cs-calp-swaptag { display: block; width: 100%; height: auto; paddi
 @media (max-width: 1100px) { .cs-set:has(.cs-bk-table) { grid-template-columns: minmax(0, 1fr); } }
 /* 首頁週表在手機上每欄太窄、日期標題折成三行：改成一天一列（欄數寫在元素上，所以要 !important）。 */
 @media (max-width: 599px) { .cs-home-week { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* Issue 610、611、612、613 窄螢幕（放檔尾：上面的設計系統共用區段要和 bundle.css 一致）。 */
+/* 捲動框要當定位基準：裡面視覺隱藏的勾選框、表頭是 absolute，否則會撐大整份文件、多一條捲軸（Issue 612）。 */
+.page-stack { position: relative; }
+/* 限制清單放不下時在卡片內左右捲動，「編輯／刪除」固定在右側（Issue 613）。≤600px 由 cs-cardify 排成卡片。 */
+@media (min-width: 601px) and (max-width: 1099px) {
+  .cs-rl-card > .cs-tablewrap { overflow-x: auto; }
+  .cs-rl-card table.cs-table { overflow: visible; }
+  .cs-rl-card td.cs-rl-note { min-width: 10em; }
+  .cs-rl-card tbody td.cs-act { position: sticky; right: 0; background: var(--surface); box-shadow: -1px 0 0 var(--line); }
+  .cs-rl-card tbody tr.is-selected td.cs-act { background: var(--select-soft); }
+}
+/* 窄手機：整頁捲動的頁（設定）多一條捲軸後只剩 360px，主選單收緊才不把帳號鈕擠出畫面（Issue 612）。 */
+@media (max-width: 479px) { .cs-nav.is-more { padding: 0 var(--space-1); gap: 0; } }
+@media (max-width: 599px) {
+  /* 代課待處理清單：一堂課分三行（節次與班級／科目／狀態與「安排」），不切掉右側（Issue 610）。 */
+  .cs-fill-group { flex-wrap: wrap; }
+  .cs-fill-row { grid-template-columns: 40px auto minmax(0, 1fr); padding-right: var(--space-3); }
+  .cs-fill-row > :first-child { grid-row: 1 / span 3; }
+  .cs-fill-row > .cs-fill-sub { grid-column: 2 / -1; }
+  .cs-fill-row > .cs-fill-end { grid-column: 2 / -1; justify-content: flex-start; flex-wrap: wrap; }
+  /* 請假清單：狀態與按鈕移到說明下面，說明文字才有寬度（Issue 611）。 */
+  .cs-leave { grid-template-columns: 40px minmax(0, 1fr); }
+  .cs-leave-side { grid-column: 2; align-items: flex-start; }
+  .cs-leave-side .cs-row { flex-wrap: wrap; }
+  /* 每日請假概況：固定欄收窄，「請假老師」欄才不會被擠成直排；日期放不下就把「今天」折到下一行。 */
+  .cs-days-head, .cs-dayrow { grid-template-columns: 80px minmax(0, 1fr) 28px 80px; gap: var(--space-1); padding: 0 var(--space-1); }
+  .cs-dayrow .cs-stack + span { margin-left: var(--space-2); }
+  .cs-dayrow > span:first-child { white-space: normal; }
+}
