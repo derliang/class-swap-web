@@ -3448,3 +3448,14 @@ button.cs-tag.cs-calp-swaptag { display: block; width: 100%; height: auto; paddi
   .cs-dayrow .cs-stack + span { margin-left: var(--space-2); }
   .cs-dayrow > span:first-child { white-space: normal; }
 }
+
+/* Issue 621：「顯示老師照片」關掉時不畫老師頭貼（班級色塊照舊）；留零寬的位置，格線欄位不會跑掉。 */
+.cs-no-photos .cs-avatar:not(.is-class):not(.cs-crop-preview) { width: 0; height: 0; visibility: hidden; box-shadow: none; }
+.cs-no-photos .cs-avatar-btn { display: none; }
+
+/* Issue 620：窄螢幕列印中心，卡片標題列換行、輸出面板不固定在下方。 */
+.cs-kind-head .cs-check { white-space: nowrap; }
+@media (max-width: 600px) {
+  .cs-kind-head { flex-wrap: wrap; }
+  .cs-actionbar[aria-label="輸出"] { position: static; padding: 12px; }
+}

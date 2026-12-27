@@ -1,7 +1,7 @@
 {
-  "version": "0.9.8",
-  "sourceCommit": "f58770d9b6af42ca5bdea6b0bd0326cf707cf61c",
-  "builtAt": "2026-12-26T14:54:43.168Z",
+  "version": "0.9.9",
+  "sourceCommit": "8541d24d931fc45b2351756d62f097b866027b6f",
+  "builtAt": "2026-12-27T02:48:50.187Z",
   "channel": "release",
-  "publishedAt": "2026-12-26T14:54:47.901Z"
+  "publishedAt": "2026-12-27T02:48:55.153Z"
 }
